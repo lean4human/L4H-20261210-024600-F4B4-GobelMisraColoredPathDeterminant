@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The edge domain is empty for m = 1. Both domains are empty at the additional Lean size m = 0, where the identity alternative always holds.",
+      "clause": "ordered-paths",
+      "conclusion": "Equality of path structures compares both color functions on their entire ordered domains, exactly the two sequences in the manuscript.",
+      "definitions": "Fin m encodes vertex positions and Fin (m − 1) encodes edges by the smaller endpoint, using indices one below paper positions.",
+      "dependencies": "The ordered vertex and edge sets in §3.1 and the disjoint palettes in §2 determine the two color functions.",
+      "hypotheses": "Each vertex and each consecutive pair receives a color from the corresponding palette, as in §2 and the path edge sets of Theorems 3.6 and 3.8.",
+      "nonvacuity": "One vertex color and one edge color suffice to construct paths of every positive vertex count.",
+      "quantifiers": "The target ranges over V and E, the common vertex count m, and an ordered pair of paths of that size.",
+      "scope_and_credit": "This models the labeled path colorings in Göbel and Misra’s Conjecture 5.3. Their arbitrary-graph Problem 5.4 has a separate domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 the only entry is the single vertex variable. The two adjacency tests cannot fire outside the consecutive edge domain.",
+      "clause": "generic-concentration-matrix",
+      "conclusion": "The matrix is symmetric and tridiagonal, with entries equal whenever they refer to the same color of the same kind.",
+      "definitions": "The diagonal uses the vertex color variable, either neighboring entry uses the same edge color variable, and every remaining entry is zero.",
+      "dependencies": "The paper’s §2, p. 4 constraints (1)–(3) and Lemma 3.3, p. 9 supply the matrix definition. Mathlib provides MvPolynomial and Matrix.det.",
+      "hypotheses": "The common palettes give one variable per color throughout the pair of matrices. The sum tags keep vertex variables and edge variables disjoint.",
+      "nonvacuity": "A two-vertex path realizes both types of indeterminates in the two diagonal entries and the symmetric off-diagonal pair.",
+      "quantifiers": "The matrix is defined for every path and every ordered pair of vertex positions in Fin m.",
+      "scope_and_credit": "The matrix is the generic concentration matrix of Göbel and Misra. Its integer-coefficient form represents the same determinant identity over the reals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equal empty paths satisfy the conclusion at m = 0. Integer coefficients embed injectively in real coefficients for determinant polynomials at every size.",
+      "clause": "determinant-implication",
+      "conclusion": "The arrow goes from equal determinants to the listed alternatives. Its negation can be witnessed by one pair satisfying equality and violating every alternative.",
+      "definitions": "Both determinants are elements of the same MvPolynomial (V ⊕ E) ℤ, so monomials in the same color variables can be compared coefficient by coefficient.",
+      "dependencies": "Conjecture 5.3 states the implication. Theorems 3.6 and 3.8 supply the conditions referenced in the conclusion, and §5 compares polynomial terms.",
+      "hypotheses": "The single antecedent is equality of the two determinant polynomials for paths of the same size. Lemmas 5.1 and 5.2 furnish consequences of this equality.",
+      "nonvacuity": "Identical paths satisfy the hypothesis, and the cited seven-vertex pair in the fixed declaration satisfies it with different color orders.",
+      "quantifiers": "The arrow occurs inside the quantifiers for both palettes, the shared size, and the two ordered colored paths.",
+      "scope_and_credit": "Göbel and Misra pose the necessary condition in §5. The separate TrureTuring result has type ¬ claim and refutes that same implication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At sizes zero and one, reversal fixes both ordered color sequences. Natural-number parity allows the two shared disjuncts to appear before the parity split.",
+      "clause": "identity-and-orientation",
+      "conclusion": "The first two disjuncts record Q equal to P or to its reflection. The other disjuncts test the designated configuration across all four orientations.",
+      "definitions": "Reflect reverses vertex indices by m − 1 − i and edge indices by m − 2 − i under zero-based indexing.",
+      "dependencies": "The orientation choices interpret the final bullet of each part of Conjecture 5.3, and Target.lean lines 24–26 define reversal.",
+      "hypotheses": "The identity and reflection alternatives apply under determinant equality for either parity. Even and Odd guard the two configuration branches.",
+      "nonvacuity": "Identical paths realize the identity branch, and a path with two differently colored endpoints gives distinct orders related by reflection.",
+      "quantifiers": "The four argument pairs in each parity branch exhaust the two independent choices of retaining or reversing each path.",
+      "scope_and_credit": "The manuscript spells out the broad reading of the paper’s reflection clause. The fixed result excludes all those orientations, so it also excludes narrower readings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive even m, both vertex parities occur. At m = 2 the same-parity conditions hold on singleton classes and the color exchange gives a reflection.",
+      "clause": "even-configuration",
+      "conclusion": "Corresponding edges are equal, each parity is monochromatic within each path, and the two parity colors are exchanged between the paths.",
+      "definitions": "In zero-based indexing residue zero corresponds to odd paper positions and residue one to even positions. Config36 uses those residues throughout.",
+      "dependencies": "Theorem 3.6(1)–(4), p. 13 specifies these color relations. Theorem 3.6 derives determinant equality from them, and Conjecture 5.3(1) uses them as an alternative in the converse direction.",
+      "hypotheses": "The Config36 disjunction is enabled by Even m in the determinant-equality implication. One oriented pair must satisfy its four conjuncts.",
+      "nonvacuity": "Two alternating vertex colorings with the starting colors exchanged and with matching edge colors satisfy the configuration.",
+      "quantifiers": "Every edge position is compared. Pairs of vertices within each parity and every odd-even pair are quantified over valid positions.",
+      "scope_and_credit": "This is the even coloring configuration in Göbel and Misra’s Theorem 3.6. The configuration may overlap identity or reflection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Theorem 3.8(1) has an empty printed range at m = 1. In that case the determinant is the single vertex variable, so equality already identifies the two colors.",
+      "clause": "odd-vertex-configuration",
+      "conclusion": "Every odd vertex of both paths shares one common color. Even vertex colors agree position by position and may vary with position.",
+      "definitions": "The first conjunct equates colors inside each odd class and across the paths. The second uses the same index in both paths for each even vertex.",
+      "dependencies": "Theorem 3.8(1)–(2), p. 15 and its proof on p. 16 describe these equalities. Target.lean lines 40–44 implement them.",
+      "hypotheses": "Odd m selects the Config38 branch under the determinant-equality hypothesis, and its vertex conditions apply to the chosen oriented pair.",
+      "nonvacuity": "At m = 5 the odd vertices can be assigned one shared color while the two corresponding even positions use different colors from each other.",
+      "quantifiers": "The first conjunct ranges over every pair of odd vertex positions, and the second over every even vertex position individually.",
+      "scope_and_credit": "The constraints come from Göbel and Misra’s odd path configuration. The manuscript expresses their effect by separating the two vertex parity classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 both edge classes are empty. The printed range in Theorem 3.8(3) includes m, but the defined edge set and proof stop at the last existing edge, m − 1.",
+      "clause": "odd-edge-configuration",
+      "conclusion": "Every odd edge color of P equals every even edge color of Q, and every even edge color of P equals every odd edge color of Q.",
+      "definitions": "An edge position labels the smaller endpoint in the path order. In Lean, edge indices are in Fin (m − 1), and the same one-based parity conversion applies.",
+      "dependencies": "Theorem 3.8(3), p. 15 states both equalities. Its edge-set definition and the explicit matrix on p. 16 fix the valid edge indices.",
+      "hypotheses": "Odd m enables these conditions on the chosen oriented paths. The odd and even edge classes are both populated for odd m ≥ 3.",
+      "nonvacuity": "At m = 5, alternating edge colors with the starting colors exchanged realize both equalities at all cross-parity pairs.",
+      "quantifiers": "Both cross equalities are universal over independently chosen odd i and even j among the m − 1 actual edge positions.",
+      "scope_and_credit": "This is the odd edge condition of Göbel and Misra’s Theorem 3.8 as referenced in Conjecture 5.3(2). It allows the two edge colors to coincide.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "db0f19ed0c9f42254e53ae8a6275b8044af23ee12ee01c2cd69011ce9d4643f1",
+  "repository": "lean4human/L4H-20261210-024600-F4B4-GobelMisraColoredPathDeterminant",
+  "reviewer_operation": "site-review-FWGpjVkv5BS8PEbxDWumTUNc_J8Ly8A_tMQz-0Tnakw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement covers the shared path domain and the generic polynomial determinant hypothesis in Conjecture 5.3, p. 27. It gives identity and reflection followed by the even configuration of Theorem 3.6(1)–(4) and the odd configuration of Theorem 3.8(1)–(3). Every color condition is covered by an anchored clause. The reflection wording permits all four orientation choices in the formal reading. The actual edge range follows the paper’s edge sets and matrices, and the extra empty Lean path is automatically identical to its peer. Problem 5.4 is a separate question about arbitrary colored graphs. Lemmas 5.1 and 5.2 motivate the conjecture with necessary conditions and leave its full claim open in this paper.",
+  "source_digest": "6c4c53850eac461694801c07e16bc6023e4098db6dca1d8a67325156a48f34a5",
+  "target_id": "proposition"
+}
