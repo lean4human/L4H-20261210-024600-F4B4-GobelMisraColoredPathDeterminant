@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-024600-F4B4-GobelMisraColoredPathDeterminant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P$ and $Q$ be two colored paths on the same number $m$ of vertices. Suppose $\\det(K_P)=\\det(K_Q)$ as polynomials in the common color variables. The conjecture asserts that $Q$ has the same vertex and edge color sequences as $P$, that $Q$ has the sequences of the reflection of $P$, or that a pair $(P',Q')$ obtained by independently keeping or reflecting each of $P$ and $Q$ satisfies the corresponding conditions below.\n\n- If $m$ is even, Theorem 3.6 requires $e_{P'}(i)=e_{Q'}(i)$ at every edge position $i$. Within each path the odd vertex positions share one color and the even vertex positions share one color. The odd-position color of $P'$ is the even-position color of $Q'$, and the even-position color of $P'$ is the odd-position color of $Q'$.\n- If $m$ is odd, Theorem 3.8 requires all odd vertex positions of both paths to share one color, and $v_{P'}(i)=v_{Q'}(i)$ at every even vertex position $i$. For every odd edge position $i$ and every even edge position $j$, it requires $e_{P'}(i)=e_{Q'}(j)$ and $e_{P'}(j)=e_{Q'}(i)$.",
+          "title": "Göbel–Misra Conjecture 5.3 on Equal Determinants of Colored Paths",
+          "value": "The conjecture asks how much of the vertex and edge color order is determined by the concentration determinant. Such determinant equalities are used in the paper to construct linear relations for colored Gaussian cycles."
+        },
+        "zh": {
+          "statement": "设 $P$ 和 $Q$ 是两条各有 $m$ 个顶点的着色路径，并且 $\\det(K_P)=\\det(K_Q)$ 在共同的颜色变量下作为多项式成立。猜想断言，$Q$ 的两种颜色序列与 $P$ 的相应序列相同，或者与 $P$ 反射后的相应序列相同，或者可以对 $P$ 和 $Q$ 各自独立选择保留原方向或作反射，所得路径对 $(P',Q')$ 满足下列对应条件。\n\n- 若 $m$ 为偶数，定理 3.6 要求在每个边位置 $i$ 都有 $e_{P'}(i)=e_{Q'}(i)$。每条路径内，奇数位置的顶点同色，偶数位置的顶点也同色。$P'$ 的奇数位置顶点颜色等于 $Q'$ 的偶数位置顶点颜色，$P'$ 的偶数位置顶点颜色等于 $Q'$ 的奇数位置顶点颜色。\n- 若 $m$ 为奇数，定理 3.8 要求两条路径中所有奇数位置的顶点同色，并且在每个偶数顶点位置 $i$ 都有 $v_{P'}(i)=v_{Q'}(i)$。对每个奇数边位置 $i$ 和每个偶数边位置 $j$，要求 $e_{P'}(i)=e_{Q'}(j)$ 且 $e_{P'}(j)=e_{Q'}(i)$。",
+          "title": "Göbel–Misra 关于着色路径行列式相等的猜想 5.3",
+          "value": "这个猜想考察集中矩阵的行列式能确定多少顶点与边的颜色顺序。论文利用这类行列式等式构造着色高斯环的线性关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hannah Göbel",
+          "Pratik Misra"
+        ],
+        "locator": "arXiv:2506.23936v1, §5, p. 27, Conjecture 5.3(1)–(2). The formulation uses Theorems 3.6 and 3.8 for the two parities.",
+        "path": "README.md",
+        "prior_credit": "Hannah Göbel and Pratik Misra posed Conjecture 5.3. The cited fixed TrureTuring declaration refutes it on two seven-vertex paths with one vertex color and two edge colors, allowing both paths to be reflected independently.",
+        "revision": "2374677f64003bffbecdb9f9e331f01109c7a9c9",
+        "sha256": "6c4c53850eac461694801c07e16bc6023e4098db6dca1d8a67325156a48f34a5"
+      },
+      "state": "preparing",
+      "target_digest": "bf9a32a2b59878672eaeae33d88b1f76e5a5801b4f007d1668af9a5f49fb0c7c"
+    }
+  }
 }
