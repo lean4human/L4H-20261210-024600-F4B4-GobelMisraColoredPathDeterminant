@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m$ be a positive integer. Fix disjoint palettes $V$ of vertex colors and $E$ of edge colors, common to the two paths. For a path $R$ on $m$ vertices, number its vertices $1,\\ldots,m$ in path order. Write $v_R(i)\\in V$ for the color at vertex position $i$ and $e_R(i)\\in E$ for the color of the edge joining positions $i$ and $i+1$, where $1\\le i<m$.",
+      "id": "ordered-paths",
+      "lean_fragment": "structure GobelMisraTarget.ColoredPath (V E : Type) (m : ℕ) where\n  vertexColor : Fin m → V\n  edgeColor : Fin (m - 1) → E",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use a common polynomial ring over $\\mathbb{Z}$ with one independent indeterminate $x_v$ for each $v\\in V$ and one $y_e$ for each $e\\in E$. The generic concentration matrix $K_R$ is symmetric and tridiagonal, with $(K_R)_{ii}=x_{v_R(i)}$ and $(K_R)_{i,i+1}=(K_R)_{i+1,i}=y_{e_R(i)}$. All other entries are zero.",
+      "id": "generic-concentration-matrix",
+      "lean_fragment": "noncomputable def GobelMisraTarget.concentration {V E : Type} {m : ℕ} (P : GobelMisraTarget.ColoredPath V E m) :\n    Matrix (Fin m) (Fin m) (MvPolynomial (V ⊕ E) ℤ) := by\n  classical\n  exact fun i j =>\n    if i = j then\n      MvPolynomial.X (Sum.inl (P.vertexColor i))\n    else if hRight : i.val + 1 = j.val then\n      MvPolynomial.X (Sum.inr (P.edgeColor ⟨i.val, by omega⟩))\n    else if hLeft : j.val + 1 = i.val then\n      MvPolynomial.X (Sum.inr (P.edgeColor ⟨j.val, by omega⟩))\n    else\n      0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P$ and $Q$ be two colored paths on the same number $m$ of vertices. Suppose $\\det(K_P)=\\det(K_Q)$ as polynomials in the common color variables.",
+      "id": "determinant-implication",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V E : Type) (m : ℕ) (P Q : GobelMisraTarget.ColoredPath V E m),\n    (GobelMisraTarget.concentration P).det = (GobelMisraTarget.concentration Q).det →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that $Q$ has the same vertex and edge color sequences as $P$, that $Q$ has the sequences of the reflection of $P$, or that a pair $(P',Q')$ obtained by independently keeping or reflecting each of $P$ and $Q$ satisfies the corresponding conditions below.",
+      "id": "identity-and-orientation",
+      "lean_fragment": "      Q = P ∨ Q = GobelMisraTarget.reflect P ∨\n      (Even m ∧ (GobelMisraTarget.Config36 P Q ∨ GobelMisraTarget.Config36 (GobelMisraTarget.reflect P) Q ∨\n        GobelMisraTarget.Config36 P (GobelMisraTarget.reflect Q) ∨ GobelMisraTarget.Config36 (GobelMisraTarget.reflect P) (GobelMisraTarget.reflect Q))) ∨\n      (Odd m ∧ (GobelMisraTarget.Config38 P Q ∨ GobelMisraTarget.Config38 (GobelMisraTarget.reflect P) Q ∨\n        GobelMisraTarget.Config38 P (GobelMisraTarget.reflect Q) ∨ GobelMisraTarget.Config38 (GobelMisraTarget.reflect P) (GobelMisraTarget.reflect Q)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $m$ is even, Theorem 3.6 requires $e_{P'}(i)=e_{Q'}(i)$ at every edge position $i$. Within each path the odd vertex positions share one color and the even vertex positions share one color. The odd-position color of $P'$ is the even-position color of $Q'$, and the even-position color of $P'$ is the odd-position color of $Q'$.",
+      "id": "even-configuration",
+      "lean_fragment": "def GobelMisraTarget.Config36 {V E : Type} {m : ℕ} (P Q : GobelMisraTarget.ColoredPath V E m) : Prop :=\n  (∀ i, P.edgeColor i = Q.edgeColor i) ∧\n  (∀ i j, i.val % 2 = 0 → j.val % 2 = 0 →\n    P.vertexColor i = P.vertexColor j ∧ Q.vertexColor i = Q.vertexColor j) ∧\n  (∀ i j, i.val % 2 = 1 → j.val % 2 = 1 →\n    P.vertexColor i = P.vertexColor j ∧ Q.vertexColor i = Q.vertexColor j) ∧\n  (∀ i j, i.val % 2 = 0 → j.val % 2 = 1 →\n    P.vertexColor i = Q.vertexColor j ∧ P.vertexColor j = Q.vertexColor i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $m$ is odd, Theorem 3.8 requires all odd vertex positions of both paths to share one color, and $v_{P'}(i)=v_{Q'}(i)$ at every even vertex position $i$.",
+      "id": "odd-vertex-configuration",
+      "lean_fragment": "def GobelMisraTarget.Config38 {V E : Type} {m : ℕ} (P Q : GobelMisraTarget.ColoredPath V E m) : Prop :=\n  (∀ i j, i.val % 2 = 0 → j.val % 2 = 0 →\n    P.vertexColor i = P.vertexColor j ∧\n    P.vertexColor i = Q.vertexColor j ∧\n    Q.vertexColor i = Q.vertexColor j) ∧\n  (∀ i, i.val % 2 = 1 → P.vertexColor i = Q.vertexColor i) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every odd edge position $i$ and every even edge position $j$, it requires $e_{P'}(i)=e_{Q'}(j)$ and $e_{P'}(j)=e_{Q'}(i)$.",
+      "id": "odd-edge-configuration",
+      "lean_fragment": "  (∀ i j : Fin (m - 1), i.val % 2 = 0 → j.val % 2 = 1 →\n    P.edgeColor i = Q.edgeColor j) ∧\n  (∀ i j : Fin (m - 1), i.val % 2 = 0 → j.val % 2 = 1 →\n    P.edgeColor j = Q.edgeColor i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2374677f64003bffbecdb9f9e331f01109c7a9c9",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition encodes the full parity split for path colorings in one generic polynomial ring, with independent orientation choices. The fixed TrureTuring refutation applies to this proposition through its matching path representation.",
+      "credit": "Hannah Göbel and Pratik Misra posed Conjecture 5.3 in arXiv:2506.23936v1, §5, p. 27. TrureTuring supplies the seven-vertex refutation in the separately cited declaration at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "The paper uses equal concentration determinants of colored paths to obtain linear relations for colored Gaussian cycles. Conjecture 5.3 asks how much of the ordered path coloring such an equality determines.",
+      "statement": "Let $P$ and $Q$ be two colored paths on the same number $m$ of vertices. Suppose $\\det(K_P)=\\det(K_Q)$ as polynomials in the common color variables. The conjecture asserts that $Q$ has the same vertex and edge color sequences as $P$, that $Q$ has the sequences of the reflection of $P$, or that a pair $(P',Q')$ obtained by independently keeping or reflecting each of $P$ and $Q$ satisfies the corresponding conditions below.\n\n- If $m$ is even, Theorem 3.6 requires $e_{P'}(i)=e_{Q'}(i)$ at every edge position $i$. Within each path the odd vertex positions share one color and the even vertex positions share one color. The odd-position color of $P'$ is the even-position color of $Q'$, and the even-position color of $P'$ is the odd-position color of $Q'$.\n- If $m$ is odd, Theorem 3.8 requires all odd vertex positions of both paths to share one color, and $v_{P'}(i)=v_{Q'}(i)$ at every even vertex position $i$. For every odd edge position $i$ and every even edge position $j$, it requires $e_{P'}(i)=e_{Q'}(j)$ and $e_{P'}(j)=e_{Q'}(i)$.",
+      "title": "Göbel–Misra Conjecture 5.3 on Equal Determinants of Colored Paths"
+    },
+    "zh": {
+      "contribution": "冻结目标在同一个一般多项式环中形式化奇偶两支，并允许各条路径独立反射。固定的 TrureTuring 声明通过对应的有序路径结构否证这一完整命题。",
+      "credit": "Hannah Göbel 和 Pratik Misra 在 arXiv:2506.23936v1 第 5 节第 27 页提出猜想 5.3。七顶点否证归于所引 TrureTuring 声明，其固定提交为 60e05b8f00446405fcf3d4251896a4c004852ef7。",
+      "motivation": "论文利用着色路径的集中矩阵行列式等式研究着色高斯环的线性关系。猜想 5.3 问这种等式能确定多少顶点与边的颜色顺序。",
+      "statement": "设 $P$ 和 $Q$ 是两条各有 $m$ 个顶点的着色路径，并且 $\\det(K_P)=\\det(K_Q)$ 在共同的颜色变量下作为多项式成立。猜想断言，$Q$ 的两种颜色序列与 $P$ 的相应序列相同，或者与 $P$ 反射后的相应序列相同，或者可以对 $P$ 和 $Q$ 各自独立选择保留原方向或作反射，所得路径对 $(P',Q')$ 满足下列对应条件。\n\n- 若 $m$ 为偶数，定理 3.6 要求在每个边位置 $i$ 都有 $e_{P'}(i)=e_{Q'}(i)$。每条路径内，奇数位置的顶点同色，偶数位置的顶点也同色。$P'$ 的奇数位置顶点颜色等于 $Q'$ 的偶数位置顶点颜色，$P'$ 的偶数位置顶点颜色等于 $Q'$ 的奇数位置顶点颜色。\n- 若 $m$ 为奇数，定理 3.8 要求两条路径中所有奇数位置的顶点同色，并且在每个偶数顶点位置 $i$ 都有 $v_{P'}(i)=v_{Q'}(i)$。对每个奇数边位置 $i$ 和每个偶数边位置 $j$，要求 $e_{P'}(i)=e_{Q'}(j)$ 且 $e_{P'}(j)=e_{Q'}(i)$。",
+      "title": "Göbel–Misra 关于着色路径行列式相等的猜想 5.3"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-024600-F4B4-GobelMisraColoredPathDeterminant",
+  "review_scope": {
+    "boundary_cases": "The paper uses positive m. At the extra Lean value m = 0 both color functions have empty source and any two paths are identical. At m = 1 determinant equality identifies the single vertex color. Edges always have positions 1 through m − 1.",
+    "correspondence": {
+      "conclusion": "Equality or reversal of the ordered color sequences is sufficient for the first two alternatives in the conclusion. Otherwise the even or odd configuration is required for some pair of independently chosen orientations.",
+      "correspondence": "A paper position r becomes index r − 1. Config36 preserves edge colors and swaps vertex parity colors. Config38 shares the odd vertex color, agrees at every even vertex and imposes both cross-parity edge equalities on all actual edge positions.",
+      "definitions": "The paper’s §2 color constraints and Lemma 3.3 give a symmetric tridiagonal matrix. Lean represents the two ordered colorings as functions on Fin m and Fin (m − 1) and the color variables by the tagged sum V ⊕ E.",
+      "hypotheses": "Both paths share their vertex count and the two palettes. Their determinants must be identical in the common polynomial ring. The integer-coefficient determinants embed injectively into the real-coefficient polynomial ring used in the paper.",
+      "reviewer": "site-review-FWGpjVkv5BS8PEbxDWumTUNc_J8Ly8A_tMQz-0Tnakw",
+      "scope": "The frozen target covers both parts of Conjecture 5.3. The orientation clause allows all four choices to account for the paper’s phrasing. Problem 5.4 asks for a separate characterization for arbitrary colored graphs.",
+      "source_statement": "Conjecture 5.3(1)–(2) in §5, p. 27 asks for necessary alternatives when two colored paths on m vertices have equal generic concentration determinants."
+    },
+    "dependencies": "The model uses §2 and Lemma 3.3 for the matrix and Theorems 3.6 and 3.8 for the configuration predicates. Target imports Mathlib’s multivariate polynomials and matrix determinants. The fixed TrureTuring declaration is referenced by the solution.",
+    "domains": "The two color types range independently, and Sum.inl and Sum.inr distinguish their variables even if the underlying types coincide. A finite path uses finitely many colors and the palettes may contain unused colors.",
+    "nonvacuity": "A path paired with itself realizes the determinant hypothesis at every populated path size. The cited refutation also realizes it for two distinct seven-vertex colorings and rules out every listed conclusion.",
+    "preparer": "site-publication-2374677f64003bffbecdb9f9e331f01109c7a9c9",
+    "reviewer": "site-review-FWGpjVkv5BS8PEbxDWumTUNc_J8Ly8A_tMQz-0Tnakw",
+    "source_sha256": "6c4c53850eac461694801c07e16bc6023e4098db6dca1d8a67325156a48f34a5",
+    "target_digest": "bf9a32a2b59878672eaeae33d88b1f76e5a5801b4f007d1668af9a5f49fb0c7c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hannah Göbel",
+      "Pratik Misra"
+    ],
+    "locator": "arXiv:2506.23936v1, §5, p. 27, Conjecture 5.3(1)–(2). The formulation uses Theorems 3.6 and 3.8 for the two parities.",
+    "path": "README.md",
+    "prior_credit": "Hannah Göbel and Pratik Misra posed Conjecture 5.3. The cited fixed TrureTuring declaration refutes it on two seven-vertex paths with one vertex color and two edge colors, allowing both paths to be reflected independently.",
+    "revision": "2374677f64003bffbecdb9f9e331f01109c7a9c9",
+    "sha256": "6c4c53850eac461694801c07e16bc6023e4098db6dca1d8a67325156a48f34a5"
+  },
+  "source_digest": "6c4c53850eac461694801c07e16bc6023e4098db6dca1d8a67325156a48f34a5",
+  "sources": {
+    "README.md": {
+      "sha256": "6c4c53850eac461694801c07e16bc6023e4098db6dca1d8a67325156a48f34a5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MvPolynomial.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\n/-- A path with ordered vertex and edge colorings. -/\nstructure GobelMisraTarget.ColoredPath (V E : Type) (m : ℕ) where\n  vertexColor : Fin m → V\n  edgeColor : Fin (m - 1) → E\n\n/-- The generic tridiagonal concentration matrix in one common polynomial ring. -/\nnoncomputable def GobelMisraTarget.concentration {V E : Type} {m : ℕ} (P : GobelMisraTarget.ColoredPath V E m) :\n    Matrix (Fin m) (Fin m) (MvPolynomial (V ⊕ E) ℤ) := by\n  classical\n  exact fun i j =>\n    if i = j then\n      MvPolynomial.X (Sum.inl (P.vertexColor i))\n    else if hRight : i.val + 1 = j.val then\n      MvPolynomial.X (Sum.inr (P.edgeColor ⟨i.val, by omega⟩))\n    else if hLeft : j.val + 1 = i.val then\n      MvPolynomial.X (Sum.inr (P.edgeColor ⟨j.val, by omega⟩))\n    else\n      0\n\n/-- Reverse both color sequences. -/\ndef GobelMisraTarget.reflect {V E : Type} {m : ℕ} (P : GobelMisraTarget.ColoredPath V E m) : GobelMisraTarget.ColoredPath V E m where\n  vertexColor i := P.vertexColor ⟨m - 1 - i.val, by omega⟩\n  edgeColor i := P.edgeColor ⟨m - 2 - i.val, by omega⟩\n\n/-- Theorem 3.6, with one-based odd positions represented by even indices. -/\ndef GobelMisraTarget.Config36 {V E : Type} {m : ℕ} (P Q : GobelMisraTarget.ColoredPath V E m) : Prop :=\n  (∀ i, P.edgeColor i = Q.edgeColor i) ∧\n  (∀ i j, i.val % 2 = 0 → j.val % 2 = 0 →\n    P.vertexColor i = P.vertexColor j ∧ Q.vertexColor i = Q.vertexColor j) ∧\n  (∀ i j, i.val % 2 = 1 → j.val % 2 = 1 →\n    P.vertexColor i = P.vertexColor j ∧ Q.vertexColor i = Q.vertexColor j) ∧\n  (∀ i j, i.val % 2 = 0 → j.val % 2 = 1 →\n    P.vertexColor i = Q.vertexColor j ∧ P.vertexColor j = Q.vertexColor i)\n\n/-- Theorem 3.8, with edges indexed by their smaller vertex position. -/\ndef GobelMisraTarget.Config38 {V E : Type} {m : ℕ} (P Q : GobelMisraTarget.ColoredPath V E m) : Prop :=\n  (∀ i j, i.val % 2 = 0 → j.val % 2 = 0 →\n    P.vertexColor i = P.vertexColor j ∧\n    P.vertexColor i = Q.vertexColor j ∧\n    Q.vertexColor i = Q.vertexColor j) ∧\n  (∀ i, i.val % 2 = 1 → P.vertexColor i = Q.vertexColor i) ∧\n  (∀ i j : Fin (m - 1), i.val % 2 = 0 → j.val % 2 = 1 →\n    P.edgeColor i = Q.edgeColor j) ∧\n  (∀ i j : Fin (m - 1), i.val % 2 = 0 → j.val % 2 = 1 →\n    P.edgeColor j = Q.edgeColor i)\n\n/-- Conjecture 5.3 of arXiv:2506.23936v1, allowing independent path reflections. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V E : Type) (m : ℕ) (P Q : GobelMisraTarget.ColoredPath V E m),\n    (GobelMisraTarget.concentration P).det = (GobelMisraTarget.concentration Q).det →\n      Q = P ∨ Q = GobelMisraTarget.reflect P ∨\n      (Even m ∧ (GobelMisraTarget.Config36 P Q ∨ GobelMisraTarget.Config36 (GobelMisraTarget.reflect P) Q ∨\n        GobelMisraTarget.Config36 P (GobelMisraTarget.reflect Q) ∨ GobelMisraTarget.Config36 (GobelMisraTarget.reflect P) (GobelMisraTarget.reflect Q))) ∨\n      (Odd m ∧ (GobelMisraTarget.Config38 P Q ∨ GobelMisraTarget.Config38 (GobelMisraTarget.reflect P) Q ∨\n        GobelMisraTarget.Config38 P (GobelMisraTarget.reflect Q) ∨ GobelMisraTarget.Config38 (GobelMisraTarget.reflect P) (GobelMisraTarget.reflect Q)))\n",
+    "state": "preparing",
+    "target_digest": "bf9a32a2b59878672eaeae33d88b1f76e5a5801b4f007d1668af9a5f49fb0c7c"
+  },
+  "target_id": "proposition"
+}
