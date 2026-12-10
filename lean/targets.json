@@ -24,6 +24,30 @@
           "value": "这个猜想考察集中矩阵的行列式能确定多少顶点与边的颜色顺序。论文利用这类行列式等式构造着色高斯环的线性关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The paper uses positive m. At the extra Lean value m = 0 both color functions have empty source and any two paths are identical. At m = 1 determinant equality identifies the single vertex color. Edges always have positions 1 through m − 1.",
+        "correspondence": {
+          "conclusion": "Equality or reversal of the ordered color sequences is sufficient for the first two alternatives in the conclusion. Otherwise the even or odd configuration is required for some pair of independently chosen orientations.",
+          "correspondence": "A paper position r becomes index r − 1. Config36 preserves edge colors and swaps vertex parity colors. Config38 shares the odd vertex color, agrees at every even vertex and imposes both cross-parity edge equalities on all actual edge positions.",
+          "definitions": "The paper’s §2 color constraints and Lemma 3.3 give a symmetric tridiagonal matrix. Lean represents the two ordered colorings as functions on Fin m and Fin (m − 1) and the color variables by the tagged sum V ⊕ E.",
+          "hypotheses": "Both paths share their vertex count and the two palettes. Their determinants must be identical in the common polynomial ring. The integer-coefficient determinants embed injectively into the real-coefficient polynomial ring used in the paper.",
+          "reviewer": "site-review-FWGpjVkv5BS8PEbxDWumTUNc_J8Ly8A_tMQz-0Tnakw",
+          "scope": "The frozen target covers both parts of Conjecture 5.3. The orientation clause allows all four choices to account for the paper’s phrasing. Problem 5.4 asks for a separate characterization for arbitrary colored graphs.",
+          "source_statement": "Conjecture 5.3(1)–(2) in §5, p. 27 asks for necessary alternatives when two colored paths on m vertices have equal generic concentration determinants."
+        },
+        "dependencies": "The model uses §2 and Lemma 3.3 for the matrix and Theorems 3.6 and 3.8 for the configuration predicates. Target imports Mathlib’s multivariate polynomials and matrix determinants. The fixed TrureTuring declaration is referenced by the solution.",
+        "domains": "The two color types range independently, and Sum.inl and Sum.inr distinguish their variables even if the underlying types coincide. A finite path uses finitely many colors and the palettes may contain unused colors.",
+        "evidence": {
+          "audit_sha256": "169b36dfa6c40031ed8ddc6cbd2aa49cd3b4a26555466e12b0865e4502e8a5b6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "db0f19ed0c9f42254e53ae8a6275b8044af23ee12ee01c2cd69011ce9d4643f1"
+        },
+        "nonvacuity": "A path paired with itself realizes the determinant hypothesis at every populated path size. The cited refutation also realizes it for two distinct seven-vertex colorings and rules out every listed conclusion.",
+        "preparer": "site-publication-2374677f64003bffbecdb9f9e331f01109c7a9c9",
+        "reviewer": "site-review-FWGpjVkv5BS8PEbxDWumTUNc_J8Ly8A_tMQz-0Tnakw",
+        "source_sha256": "6c4c53850eac461694801c07e16bc6023e4098db6dca1d8a67325156a48f34a5",
+        "target_digest": "bf9a32a2b59878672eaeae33d88b1f76e5a5801b4f007d1668af9a5f49fb0c7c"
+      },
       "source": {
         "authors": [
           "Hannah Göbel",
@@ -35,7 +59,7 @@
         "revision": "2374677f64003bffbecdb9f9e331f01109c7a9c9",
         "sha256": "6c4c53850eac461694801c07e16bc6023e4098db6dca1d8a67325156a48f34a5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bf9a32a2b59878672eaeae33d88b1f76e5a5801b4f007d1668af9a5f49fb0c7c"
     }
   }
